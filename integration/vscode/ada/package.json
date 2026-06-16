@@ -1458,6 +1458,11 @@
                 "category": "Ada",
                 "title": "Report Issue"
             }
+            {
+                "command": "ada.patchchangesreporter",
+                "category": "Ada"
+                "title": "Report for Patch changes"
+            }
         ],
         "keybindings": [
             {
