@@ -68,6 +68,26 @@ def traces_to_test(inout_file, project_root=None, input_only=False):
 
     return result
 
+commit ea16f44ac00b22f726ea5bac20ae0d8f9b264eb8
+Author: Marcin Cieślak <saper@saper.info>
+Date:   Tue Mar 10 10:48:35 2026 +0100
+
+    Recognize FreeBSD as "unix"
+
+diff --git a/Makefile b/Makefile
+index 3ef2b06d..a8c984f2 100644
+--- a/Makefile
++++ b/Makefile
+@@ -19,6 +19,8 @@ else
+    UNAME_S := $(shell uname -s)
+    ifeq ($(UNAME_S),Linux)
+       LSP_OS=unix
++   else ifeq ($(UNAME_S),FreeBSD)
++      LSP_OS=unix
+    else ifeq ($(UNAME_S),Darwin)
+       LSP_OS=osx
+    endif
+
 
 def python_to_protocol_string(reqs, pwd=None):
     """Take a list of requests (each one being a dict) and return a string
