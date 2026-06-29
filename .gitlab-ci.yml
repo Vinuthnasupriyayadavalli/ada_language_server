@@ -49,6 +49,15 @@ include:
       disk: 80
       windows: true
 
+  # On_Type_Formatting_Settings
+  - component: $CI_SERVER_FQDN/eng/gitlab-templates/variable@~latest
+    inputs:
+      job_name: als_test
+      anod-args: run test_als_$ACI_TRACK
+      image: systemgtk
+      disk: 100
+      windows: true
+
   # Testing of the ALS with coverage
   - component: $CI_SERVER_FQDN/eng/gitlab-templates/test@~latest
     inputs:
@@ -275,6 +284,10 @@ vscode-extension:windows:
     MOCHA_TIMEOUT: "30000"
 
 integration-testsuite:windows:
+  variables:
+    MOCHA_TIMEOUT: "30000"
+
+Range_Formatting_Fallback:
   variables:
     MOCHA_TIMEOUT: "30000"
 
